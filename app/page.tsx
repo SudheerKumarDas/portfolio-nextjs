@@ -7,6 +7,8 @@ import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
 
 import GitHubStats from "@/components/sections/GitHubStats";
+import Repositories from "@/components/sections/Repositories";
+import ContributionCalendar from "@/components/sections/ContributionCalendar";
 
 export default function Home() {
   return (
@@ -18,6 +20,8 @@ export default function Home() {
       <Projects />
       <Experience />
       <GitHubStats />
+      <Repositories />
+      <ContributionCalendar />
 
       <section
         id="home"
