@@ -31,7 +31,7 @@ export default function About() {
             01 / ABOUT ME
           </p>
 
-          <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold text-[var(--foreground)] sm:text-4xl">
             A little about me.
           </h2>
         </div>
@@ -40,7 +40,7 @@ export default function About() {
 
           {/* Introduction */}
           <div>
-            <h3 className="text-xl font-semibold">
+            <h3 className="text-xl font-semibold text-[var(--foreground)]">
               Who am I?
             </h3>
 
@@ -61,7 +61,7 @@ export default function About() {
 
           {/* Personal Information */}
           <div>
-            <h3 className="text-xl font-semibold">
+            <h3 className="text-xl font-semibold text-[var(--foreground)]">
               Background
             </h3>
 
@@ -75,7 +75,7 @@ export default function About() {
                     {item.label}
                   </span>
 
-                  <span className="text-sm font-medium">
+                  <span className="text-sm font-medium text-[var(--foreground)]">
                     {item.value}
                   </span>
                 </div>
@@ -86,7 +86,7 @@ export default function About() {
 
         {/* Interests */}
         <div className="mt-16">
-          <h3 className="mb-6 text-xl font-semibold">
+          <h3 className="mb-6 text-xl font-semibold text-[var(--foreground)]">
             Things I'm interested in
           </h3>
 

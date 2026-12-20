@@ -12,22 +12,22 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-800 px-6 py-10">
+    <footer className="border-t border-[var(--border)] px-6 py-10">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <a
               href="#home"
-              className="text-2xl font-bold tracking-tight"
+              className="text-2xl font-bold tracking-tight text-[var(--foreground)]"
             >
-              Sudheer<span className="text-lime-400">.</span>
+              Sudheer<span className="text-[var(--accent)]">.</span>
             </a>
 
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-[var(--muted)]">
               Full Stack Developer · Computer Engineer
             </p>
 
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-[var(--muted)]">
               Kathmandu, Nepal
             </p>
           </div>
@@ -37,7 +37,7 @@ export default function Footer() {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm text-zinc-400 transition hover:text-lime-400"
+                className="text-sm text-[var(--muted)] transition hover:text-[var(--accent)]"
               >
                 {link.name}
               </a>
@@ -45,9 +45,9 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-zinc-800 pt-6 text-sm text-zinc-500 sm:flex-row">
+        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-6 text-sm text-[var(--muted)] sm:flex-row">
           <p>
-           © 2026 {personalInfo.name}. All rights reserved.
+            © 2026 {personalInfo.name}. All rights reserved.
           </p>
 
           <p>

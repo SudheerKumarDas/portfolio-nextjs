@@ -12,7 +12,7 @@ export default function Skills() {
             02 / TECHNICAL SKILLS
           </p>
 
-          <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold text-[var(--foreground)] sm:text-4xl">
             Technologies I work with.
           </h2>
 
@@ -35,7 +35,7 @@ export default function Skills() {
               </span>
 
               {/* Category Title */}
-              <h3 className="mt-4 text-lg font-semibold">
+              <h3 className="mt-4 text-lg font-semibold text-[var(--foreground)]">
                 {category.title}
               </h3>
 

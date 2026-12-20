@@ -23,7 +23,7 @@ export default function Hero() {
           Hello, I'm
         </p>
 
-        <h1 className="text-5xl font-bold tracking-tight sm:text-7xl md:text-8xl">
+        <h1 className="text-5xl font-bold tracking-tight text-[var(--foreground)] sm:text-7xl md:text-8xl">
           {personalInfo.name}
           <span className="text-[var(--accent)]">.</span>
         </h1>
@@ -44,7 +44,7 @@ export default function Hero() {
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
             href="#projects"
-            className="flex items-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3 font-medium text-black transition-transform hover:-translate-y-1"
+            className="flex items-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3 font-medium text-[#09090b] transition-transform hover:-translate-y-1"
           >
             View Projects
             <ArrowUpRight size={18} />

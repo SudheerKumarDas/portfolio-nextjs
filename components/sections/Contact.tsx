@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -73,19 +74,23 @@ export default function Contact() {
     }
   }
 
+  const inputClasses =
+    "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)] disabled:opacity-50";
+
   return (
     <section id="contact" className="px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12">
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-lime-400">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
             Get In Touch
           </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">
-            Let's Work Together<span className="text-lime-400">.</span>
+          <h2 className="text-3xl font-bold text-[var(--foreground)] md:text-5xl">
+            Let's Work Together
+            <span className="text-[var(--accent)]">.</span>
           </h2>
 
-          <p className="mt-4 max-w-2xl text-zinc-400">
+          <p className="mt-4 max-w-2xl text-[var(--muted)]">
             Have an interesting project, opportunity, or just want to
             talk about technology? Feel free to reach out.
           </p>
@@ -94,8 +99,11 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-8">
             <div>
-              <h3 className="text-xl font-semibold">Contact Information</h3>
-              <p className="mt-3 text-sm leading-7 text-zinc-400">
+              <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                Contact Information
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                 I'm open to discussing full-stack development opportunities,
                 collaborations, and interesting engineering ideas.
               </p>
@@ -103,18 +111,22 @@ export default function Contact() {
 
             <div className="space-y-5">
               <div className="flex items-center gap-4">
-                <Mail className="text-lime-400" />
+                <Mail className="text-[var(--accent)]" />
                 <div>
-                  <p className="text-sm text-zinc-500">Email</p>
-                  <p>{personalInfo.email}</p>
+                  <p className="text-sm text-[var(--muted)]">Email</p>
+                  <p className="text-[var(--foreground)]">
+                    {personalInfo.email}
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <MapPin className="text-lime-400" />
+                <MapPin className="text-[var(--accent)]" />
                 <div>
-                  <p className="text-sm text-zinc-500">Location</p>
-                  <p>{personalInfo.location}</p>
+                  <p className="text-sm text-[var(--muted)]">Location</p>
+                  <p className="text-[var(--foreground)]">
+                    {personalInfo.location}
+                  </p>
                 </div>
               </div>
             </div>
@@ -125,7 +137,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="text-zinc-400 transition hover:text-lime-400"
+                className="text-[var(--muted)] transition hover:text-[var(--accent)]"
               >
                 <SiGithub size={22} />
               </a>
@@ -135,19 +147,20 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="text-zinc-400 transition hover:text-lime-400"
+                className="text-[var(--muted)] transition hover:text-[var(--accent)]"
               >
                 <FaLinkedin size={22} />
               </a>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 md:p-8">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 md:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="name" className="mb-2 block text-sm">
+                <label htmlFor="name" className="mb-2 block text-sm text-[var(--foreground)]">
                   Your Name
                 </label>
+
                 <input
                   id="name"
                   name="name"
@@ -156,15 +169,16 @@ export default function Contact() {
                   required
                   maxLength={100}
                   disabled={loading}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  className={inputClasses}
                   placeholder="John Doe"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-2 block text-sm">
+                <label htmlFor="email" className="mb-2 block text-sm text-[var(--foreground)]">
                   Your Email
                 </label>
+
                 <input
                   id="email"
                   name="email"
@@ -174,15 +188,16 @@ export default function Contact() {
                   required
                   maxLength={254}
                   disabled={loading}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  className={inputClasses}
                   placeholder="john@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="subject" className="mb-2 block text-sm">
+                <label htmlFor="subject" className="mb-2 block text-sm text-[var(--foreground)]">
                   Subject
                 </label>
+
                 <input
                   id="subject"
                   name="subject"
@@ -191,15 +206,16 @@ export default function Contact() {
                   required
                   maxLength={150}
                   disabled={loading}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  className={inputClasses}
                   placeholder="Project inquiry"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="mb-2 block text-sm">
+                <label htmlFor="message" className="mb-2 block text-sm text-[var(--foreground)]">
                   Message
                 </label>
+
                 <textarea
                   id="message"
                   name="message"
@@ -209,7 +225,7 @@ export default function Contact() {
                   required
                   maxLength={5000}
                   disabled={loading}
-                  className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  className={`${inputClasses} resize-none`}
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -220,8 +236,8 @@ export default function Contact() {
                   aria-live="polite"
                   className={
                     status.type === "success"
-                      ? "text-sm text-lime-400"
-                      : "text-sm text-red-400"
+                      ? "text-sm text-green-600"
+                      : "text-sm text-red-500"
                   }
                 >
                   {status.message}
@@ -231,7 +247,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-lime-400 px-6 py-3 font-semibold text-zinc-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 font-semibold text-[#09090b] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Sending..." : "Send Message"}
                 <Send size={17} />
