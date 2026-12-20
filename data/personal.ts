@@ -1,0 +1,19 @@
+
+export const personalInfo = {
+  name: "Sudheer Das",
+  firstName: "Sudheer",
+  role: "Full Stack Developer",
+  title: "Computer Engineer",
+  location: "Kathmandu, Nepal",
+
+  description:
+    "I'm a Computer Engineer passionate about building modern web applications, exploring new technologies, and solving real-world problems through code.",
+
+  github: "https://github.com/SudheerKumarDas",
+
+  linkedin: "https://www.linkedin.com/",
+
+  email: "samratsudheerdas@gmail.com",
+
+  availability: "Open to opportunities",
+};
