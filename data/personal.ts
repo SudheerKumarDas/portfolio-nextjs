@@ -16,4 +16,18 @@ export const personalInfo = {
   email: "samratsudheerdas@gmail.com",
 
   availability: "Open to opportunities",
+
+
+  education: "Computer Engineering",
+  university: "Pokhara University",
+  college: "Nepal Engineering College",
+  location: "Kathmandu, Nepal",
+
+  interests: [
+    "Full Stack Development",
+    "Software Engineering",
+    "Linux & Open Source",
+    "System Design",
+    "New Technologies",
+  ],
 };

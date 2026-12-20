@@ -1,7 +1,5 @@
-
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { SiGithub, SiLinkedin } from "@icons-pack/react-simple-icons";
 import { personalInfo } from "@/data/personal";
 
 export default function Hero() {
@@ -11,7 +9,6 @@ export default function Hero() {
       className="relative flex min-h-screen items-center px-6 pt-24"
     >
       <div className="mx-auto w-full max-w-5xl">
-
         {/* Availability */}
         <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2">
           <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
@@ -67,20 +64,18 @@ export default function Hero() {
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+            className="font-mono text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
           >
-            <SiGithub size={21} />
+            GitHub ↗
           </Link>
 
           <Link
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+            className="font-mono text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
           >
-            <SiLinkedin size={21} />
+            LinkedIn ↗
           </Link>
         </div>
 
@@ -89,7 +84,6 @@ export default function Hero() {
           <ArrowDown size={15} />
           Scroll to explore
         </div>
-
       </div>
     </section>
   );
