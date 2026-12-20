@@ -11,7 +11,7 @@ export const personalInfo = {
 
   github: "https://github.com/SudheerKumarDas",
 
-  linkedin: "https://www.linkedin.com/",
+  linkedin: "https://www.linkedin.com/in/sudheer-das-5b35b6274/",
 
   email: "samratsudheerdas@gmail.com",
 

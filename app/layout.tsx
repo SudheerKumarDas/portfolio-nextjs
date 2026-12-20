@@ -14,9 +14,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sudheer Das | Full Stack Developer",
+  // metadataBase: new URL("https://your-domain.com"),
+  title: {
+    default: "Sudheer Das | Full Stack Developer",
+    template: "%s | Sudheer Das",
+  },
   description:
-    "Portfolio of Sudheer Das, a Computer Engineer and Full Stack Developer passionate about building modern web applications.",
+    "I'm Sudheer Das, a Computer Engineer and Full Stack Developer from Nepal. Explore my projects, technical skills, and experience.",
+  keywords: [
+    "Sudheer Das",
+    "Full Stack Developer",
+    "Computer Engineer",
+    "React Developer",
+    "Next.js Developer",
+    "Node.js Developer",
+    "Nepal Developer",
+  ],
+  authors: [{ name: "Sudheer Das" }],
+  openGraph: {
+    title: "Sudheer Das | Full Stack Developer",
+    description:
+      "Explore my projects, skills, and journey as a Full Stack Developer.",
+    // url: "https://your-domain.com",
+    siteName: "Sudheer Das Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sudheer Das | Full Stack Developer",
+    description:
+      "Computer Engineer and Full Stack Developer from Nepal.",
+  },
 };
 
 export default function RootLayout({
