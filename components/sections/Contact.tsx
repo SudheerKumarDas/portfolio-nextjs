@@ -14,7 +14,11 @@ export default function Contact() {
     message: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -25,19 +29,48 @@ export default function Contact() {
     });
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setLoading(true);
+    setStatus(null);
 
-    if (
-      !formData.name.trim() ||
-      !formData.email.trim() ||
-      !formData.subject.trim() ||
-      !formData.message.trim()
-    ) {
-      return;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to send message.");
+      }
+
+      setStatus({
+        type: "success",
+        message: "Your message has been sent successfully!",
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again.",
+      });
+    } finally {
+      setLoading(false);
     }
-
-    setSubmitted(true);
   }
 
   return (
@@ -110,89 +143,100 @@ export default function Contact() {
           </div>
 
           <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 md:p-8">
-            {submitted ? (
-              <div className="py-12 text-center">
-                <h3 className="text-xl font-semibold text-lime-400">
-                  Form submitted!
-                </h3>
-                <p className="mt-3 text-zinc-400">
-                  Your form is validated. Email sending will be connected
-                  in the next step.
-                </p>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label htmlFor="name" className="mb-2 block text-sm">
+                  Your Name
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  maxLength={100}
+                  disabled={loading}
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  placeholder="John Doe"
+                />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label htmlFor="name" className="mb-2 block text-sm">
-                    Your Name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400"
-                    placeholder="John Doe"
-                  />
-                </div>
 
-                <div>
-                  <label htmlFor="email" className="mb-2 block text-sm">
-                    Your Email
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400"
-                    placeholder="john@example.com"
-                  />
-                </div>
+              <div>
+                <label htmlFor="email" className="mb-2 block text-sm">
+                  Your Email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  maxLength={254}
+                  disabled={loading}
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  placeholder="john@example.com"
+                />
+              </div>
 
-                <div>
-                  <label htmlFor="subject" className="mb-2 block text-sm">
-                    Subject
-                  </label>
-                  <input
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400"
-                    placeholder="Project inquiry"
-                  />
-                </div>
+              <div>
+                <label htmlFor="subject" className="mb-2 block text-sm">
+                  Subject
+                </label>
+                <input
+                  id="subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  required
+                  maxLength={150}
+                  disabled={loading}
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  placeholder="Project inquiry"
+                />
+              </div>
 
-                <div>
-                  <label htmlFor="message" className="mb-2 block text-sm">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400"
-                    placeholder="Tell me about your project..."
-                  />
-                </div>
+              <div>
+                <label htmlFor="message" className="mb-2 block text-sm">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  maxLength={5000}
+                  disabled={loading}
+                  className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+                  placeholder="Tell me about your project..."
+                />
+              </div>
 
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-lime-400 px-6 py-3 font-semibold text-zinc-950 transition hover:bg-lime-300"
+              {status && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={
+                    status.type === "success"
+                      ? "text-sm text-lime-400"
+                      : "text-sm text-red-400"
+                  }
                 >
-                  Send Message
-                  <Send size={17} />
-                </button>
-              </form>
-            )}
+                  {status.message}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-lime-400 px-6 py-3 font-semibold text-zinc-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {loading ? "Sending..." : "Send Message"}
+                <Send size={17} />
+              </button>
+            </form>
           </div>
         </div>
       </div>
