@@ -11,6 +11,7 @@ import Repositories from "@/components/sections/Repositories";
 import ContributionCalendar from "@/components/sections/ContributionCalendar";
 
 import Contact from "@/components/sections/Contact";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       <Repositories />
       <ContributionCalendar />
       <Contact />
+      <Footer />
     </main>
   );
 }
